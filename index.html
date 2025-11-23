@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CALCULUS — Belajar Kalkulus dengan Mudah</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Fav icon -->
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <div class="brand">
+        <div class="badge">CALCULUS</div>
+        <div>Belajar Kalkulus</div>
+      </div>
+      <div class="links">
+        <a href="#materi">Materi</a>
+        <a href="#kalkulator">Kalkulator</a>
+        <a href="#visual">Visualisasi</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero card">
+      <div>
+        <h1>Keindahan Matematika melalui Kalkulus</h1>
+        <p>Konsep-konsep kalkulus disajikan secara menyenangkan dan interaktif. Cocok untuk belajar mandiri atau sebagai bahan ajar.</p>
+        <div class="cta">
+          <a class="btn" href="#materi">Mulai Belajar →</a>
+          <a class="btn secondary" href="#kalkulator">Coba Kalkulator</a>
+        </div>
+        <div class="chips" style="margin-top:14px">
+          <div class="chip">Materi Lengkap</div>
+          <div class="chip">Kalkulator Turunan & Integral</div>
+          <div class="chip">Visualisasi 2D</div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="panel-title">Tips Input Fungsi</div>
+        <div class="muted">
+          Gunakan: <code>sin(x), cos(x), tan(x), exp(x), log(x), sqrt(x), abs(x)</code> dan operator <code>+, -, *, /, ^</code>.<br/>
+          Contoh: <code>sin(x) + x^2</code>, <code>exp(-x)*cos(2*x)</code>, <code>log(x)/x</code>.
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="grid-3">
+      <div class="card feat">
+        <h3>Materi Lengkap</h3>
+        <p class="muted">Materi turunan, limit, dan integral dirangkum padat dengan contoh yang bisa langsung dicoba di kalkulator.</p>
+      </div>
+      <div class="card feat">
+        <h3>Kalkulator</h3>
+        <p class="muted">Hitung turunan, limit kiri/kanan, dan integral tentu secara instan dengan pendekatan numerik yang stabil.</p>
+      </div>
+      <div class="card feat">
+        <h3>Visualisasi 2D</h3>
+        <p class="muted">Lihat kurva fungsi, turunannya, dan area integral agar konsep terasa intuitif.</p>
+      </div>
+    </section>
+
+    <section id="materi" style="margin-top:28px">
+      <div class="section-title">Materi ringkas</div>
+      <div class="grid-3">
+        <div class="card">
+          <h3>Turunan</h3>
+          <p class="muted">Turunan \$ f'(x) \$ mengukur laju perubahan \$ f(x) \$ terhadap \$ x \$. Untuk polinomial: \$ (x^n)' = n x^{n-1} \$.</p>
+          <div class="result">
+            Contoh: \$ f(x)=x^3-2x \Rightarrow f'(x)=3x^2-2 \$. Coba di kalkulator dan bandingkan grafiknya.
+          </div>
+        </div>
+        <div class="card">
+          <h3>Limit</h3>
+          <p class="muted">Limit memeriksa perilaku \$ f(x) \$ saat \$ x \$ mendekati nilai tertentu. Jika limit kiri dan kanan sama, limit ada.</p>
+          <div class="result">
+            Contoh: \$ \lim_{x\to 0}\frac{\sin x}{x}=1 \$. Bandingkan perhitungan kiri/kanan di kalkulator.
+          </div>
+        </div>
+        <div class="card">
+          <h3>Integral</h3>
+          <p class="muted">Integral tentu \$ \int_a^b f(x)\,dx \$ mengukur luas signed di bawah kurva. Untuk polinomial sederhana bisa dihitung analitik.</p>
+          <div class="result">
+            Contoh: \$ \int_0^1 x^2\,dx = \frac{1}{3} \$. Lihat area yang diarsir pada visualisasi.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="kalkulator" style="margin-top:28px">
+      <div class="section-title">Kalkulator</div>
+      <div class="card" style="margin-bottom:18px">
+        <h3>Turunan numerik</h3>
+        <div class="row-3">
+          <div>
+            <label for="f-input">Fungsi f(x)</label>
+            <input class="input" id="f-input" value="sin(x) + x^2" />
+          </div>
+          <div>
+            <label for="x-input">Nilai x</label>
+            <input class="input" id="x-input" type="number" value="1" />
+          </div>
+          <div>
+            <label for="h-input">h (langkah)</label>
+            <input class="input" id="h-input" type="number" step="0.0001" value="0.0005" />
+          </div>
+        </div>
+        <div class="cta" style="margin-top:12px">
+          <button class="btn" id="btn-deriv">Hitung f'(x)</button>
+          <button class="btn secondary" id="btn-plot-deriv">Plot f dan f'</button>
+        </div>
+        <div class="result" id="res-deriv"></div>
+      </div>
+
+      <div class="card" style="margin-bottom:18px">
+        <h3>Limit kiri/kanan</h3>
+        <div class="row-3">
+          <div>
+            <label for="f-limit">Fungsi f(x)</label>
+            <input class="input" id="f-limit" value="sin(x)/x" />
+          </div>
+          <div>
+            <label for="a-limit">Menuju x → a</label>
+            <input class="input" id="a-limit" type="number" value="0" />
+          </div>
+          <div>
+            <label for="eps-limit">Langkah awal ε</label>
+            <input class="input" id="eps-limit" type="number" step="0.0001" value="0.1" />
+          </div>
+        </div>
+        <div class="cta" style="margin-top:12px">
+          <button class="btn" id="btn-limit">Hitung limit</button>
+        </div>
+        <div class="result" id="res-limit"></div>
+      </div>
+
+      <div class="card">
+        <h3>Integral tentu (Simpson)</h3>
+        <div class="row-3">
+          <div>
+            <label for="f-int">Fungsi f(x)</label>
+            <input class="input" id="f-int" value="x^2" />
+          </div>
+          <div>
+            <label for="a-int">Batas a</label>
+            <input class="input" id="a-int" type="number" value="0" />
+          </div>
+          <div>
+            <label for="b-int">Batas b</label>
+            <input class="input" id="b-int" type="number" value="1" />
+          </div>
+        </div>
+        <div class="row" style="margin-top:12px">
+          <div>
+            <label for="n-int">Subinterval (genap)</label>
+            <input class="input" id="n-int" type="number" value="200" />
+          </div>
+          <div>
+            <label for="plot-area">Plot area</label>
+            <select id="plot-area" class="input">
+              <option value="yes" selected>Ya</option>
+              <option value="no">Tidak</option>
+            </select>
+          </div>
+        </div>
+        <div class="cta" style="margin-top:12px">
+          <button class="btn" id="btn-int">Hitung integral</button>
+          <button class="btn secondary" id="btn-plot-int">Plot fungsi & area</button>
+        </div>
+        <div class="result" id="res-int"></div>
+      </div>
+    </section>
+
+    <section id="visual" style="margin-top:28px">
+      <div class="section-title">Visualisasi 2D</div>
+      <div class="card">
+        <div class="row">
+          <div>
+            <label for="xmin">Rentang x min</label>
+            <input class="input" id="xmin" type="number" value="-6" />
+          </div>
+          <div>
+            <label for="xmax">Rentang x max</label>
+            <input class="input" id="xmax" type="number" value="6" />
+          </div>
+        </div>
+        <div class="row" style="margin-top:10px">
+          <div>
+            <label for="grid">Grid & skala</label>
+            <select id="grid" class="input">
+              <option value="yes" selected>Tampilkan grid</option>
+              <option value="no">Sembunyikan grid</option>
+            </select>
+          </div>
+          <div>
+            <label for="samples">Resolusi sampel</label>
+            <input class="input" id="samples" type="number" value="600" />
+          </div>
+        </div>
+        <div style="margin-top:12px">
+          <canvas id="canvas"></canvas>
+        </div>
+        <div class="chips" style="margin-top:10px">
+          <div class="chip">Klik tombol plot di kalkulator untuk menggambar</div>
+          <div class="chip">Zoom dengan mengubah rentang x</div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      © 2025 CALCULUS — ZIMMM.
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
